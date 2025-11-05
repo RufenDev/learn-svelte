@@ -1,1 +1,30 @@
 @import "tailwindcss";
+
+@theme {
+  --color-primary: oklch(64.6% 0.222 41.116);
+  --color-base-light: var(--base-light);
+  --color-base: var(--base);
+  --color-base-dark: var(--base-dark);
+  --color-text: var(--text);
+  --color-text-dark: var(--text-dark);
+  --animate-ripple: ripple-grow;
+}
+
+.underline-hover {
+  @apply relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:content-[''] after:bg-primary after:transition-all after:duration-300 hover:after:w-full disabled:after:w-0 disabled:hover:after:w-0;
+}
+
+.text-color-base {
+  color: var(--text);
+}
+
+.text-color-base-dark {
+  color: var(--text-dark);
+}
+
+@keyframes ripple-grow {
+  to {
+    opacity: 0;
+    transform: scale(2);
+  }
+}

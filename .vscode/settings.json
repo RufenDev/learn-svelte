@@ -8,9 +8,12 @@
     "bun.lockb": true,
     "svelte.config.js": true,
     "vite.config.ts": true,
-    "tsconfig.app.json": true,
-    "tsconfig.node.json": true,
-    "tsconfig.json": true,
+    "tsconfig.app.json": false,
+    "tsconfig.node.json": false,
+    "tsconfig.json": false,
     "package-lock.json": true
+  },
+  "[svelte]": {
+    "editor.defaultFormatter": "svelte.svelte-vscode"
   }
 }

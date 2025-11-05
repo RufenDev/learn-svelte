@@ -1,12 +1,47 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>vite-project</title>
+    <style>
+      /* Light theme (default) */
+      :root,
+      :root[data-theme="light"] {
+        --base-light: oklch(90% 0 0);
+        --base: oklch(95% 0 0);
+        --base-dark: oklch(98% 0.016 73.684);
+        --text: oklch(5% 0 0);
+        --text-dark: oklch(30% 0 0);
+      }
+
+      /* Dark theme */
+      :root[data-theme="dark"],
+      [data-theme="dark"] {
+        --base-light: oklch(10% 0 0);
+        --base: oklch(5% 0 0);
+        --base-dark: oklch(10% 0.05 65);
+        --text: oklch(95% 0 0);
+        --text-dark: oklch(70% 0 0);
+      }
+    </style>
+    <script>
+      (function () {
+        const saved = localStorage.getItem("theme");
+        let theme = "light";
+        if (saved === "dark" || saved === "light") {
+          theme = saved;
+        } else {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
   </head>
-  <body>
+  <body style="background-color: var(--base-dark)" class="transition-colors">
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
